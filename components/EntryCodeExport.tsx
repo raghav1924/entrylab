@@ -27,17 +27,17 @@ export function EntryCodeExport({ bundle }: EntryCodeExportProps) {
   };
 
   return (
-    <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+    <div className="liquid-glass rounded-[28px] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Code2 className="h-4 w-4 text-[var(--ink-muted)]" />
+          <Code2 className="h-4 w-4 text-[#0071E3] dark:text-sky-400" />
           <h3 className="text-sm font-semibold tracking-tight">
             Zero-Runtime Code Export
           </h3>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-1">
+          <div className="inline-flex rounded-full border border-white/60 bg-white/50 p-1 dark:border-white/10 dark:bg-white/5">
             {(["css", "react", "tailwind"] as const).map((key) => (
               <button
                 key={key}
@@ -48,7 +48,7 @@ export function EntryCodeExport({ bundle }: EntryCodeExportProps) {
                 }}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   tab === key
-                    ? "bg-[#111214] text-white dark:bg-[#C7F241] dark:text-[#111214]"
+                    ? "bg-[#0071E3] text-white shadow-sm"
                     : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
@@ -60,7 +60,7 @@ export function EntryCodeExport({ bundle }: EntryCodeExportProps) {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium transition hover:bg-[var(--surface-muted)]"
+            className="liquid-glass-strong inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition hover:scale-[1.02]"
           >
             {copied ? (
               <>
@@ -77,7 +77,7 @@ export function EntryCodeExport({ bundle }: EntryCodeExportProps) {
         </div>
       </div>
 
-      <pre className="mt-4 max-h-72 overflow-auto rounded-2xl border border-[var(--border)] bg-[#111214] p-4 font-mono text-xs leading-relaxed text-zinc-100">
+      <pre className="apple-mono mt-4 max-h-72 overflow-auto rounded-2xl border border-white/15 bg-slate-950/90 p-4 text-xs leading-relaxed text-sky-50 shadow-inner">
         <code>{activeCode}</code>
       </pre>
     </div>
