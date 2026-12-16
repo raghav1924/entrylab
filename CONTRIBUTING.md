@@ -14,3 +14,8 @@ Thank you for contributing to **EntryLab**!
    backend/.venv/bin/python -m unittest backend/test_api.py
    ```
 4. Preserve Light-first Dual Theme tokens and `shadcn/ui`-inspired card geometry.
+
+## Verification Checklist
+
+- Confirm `@starting-style` and `transition-behavior: allow-discrete` rules appear in CSS & Tailwind v4 exports.
+- Confirm `interpolate-size: allow-keywords` and `calc-size()` render cleanly.
