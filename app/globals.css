@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f6f7f5;
+  --surface: #ffffff;
+  --surface-muted: #f0f2ee;
+  --border: #e5e7eb;
+  --ink: #111214;
+  --ink-muted: #6b7280;
+  --lime: #c7f241;
+  interpolate-size: allow-keywords;
+}
+
+html.dark {
+  --canvas: #0b0c0e;
+  --surface: #131519;
+  --surface-muted: #1b1e24;
+  --border: #262a33;
+  --ink: #f4f5f7;
+  --ink-muted: #9ca3af;
+  --lime: #c7f241;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.halftone-grid {
+  background-image: radial-gradient(circle, rgba(17, 18, 20, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html.dark .halftone-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
+@keyframes wordmarkShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-wordmark {
+  background: linear-gradient(
+    110deg,
+    #111214 0%,
+    #3f444e 25%,
+    #9ca3af 45%,
+    #c7f241 55%,
+    #111214 75%,
+    #272a30 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordmarkShimmer 8s ease-in-out infinite;
+}
+
+html.dark .animated-wordmark {
+  background: linear-gradient(
+    110deg,
+    #f8fafc 0%,
+    #94a3b8 28%,
+    #c7f241 50%,
+    #64748b 72%,
+    #f8fafc 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
